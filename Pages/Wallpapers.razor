@@ -1,0 +1,110 @@
+
+@page "/wallpapers"
+
+<PageTitle>Wallpapers — The Camera Captures</PageTitle>
+<MetaTags Description="Download high-resolution photography wallpapers by The Camera Captures." />
+
+<div class="wallpapers-page">
+
+    <section class="wallpapers-heading">
+        <p class="eyebrow">THE CAMERA CAPTURES · COLLECTION</p>
+        <p>
+            A collection of moments, captured for your screens.
+            Explore and download photographs for your desktop and mobile.
+        </p>
+    </section>
+
+    <section class="wallpapers-gallery">
+        @foreach (var wallpaper in WallpaperItems)
+        {
+            <article class="wallpaper-card" @key="wallpaper.FileName">
+                <button class="wallpaper-image-button"
+                        @onclick="() => OpenPreview(wallpaper)"
+                        aria-label="@($"Preview {wallpaper.Title}")">
+                    <img src="@wallpaper.ImagePath"
+                         alt="@wallpaper.Title"
+                         loading="lazy" />
+                </button>
+
+                <div class="wallpaper-card-info">
+                    <span>@wallpaper.Category</span>
+                    <a href="@wallpaper.ImagePath"
+                       download="@wallpaper.FileName"
+                       class="wallpaper-download">
+                        Download ↓
+                    </a>
+                </div>
+            </article>
+        }
+    </section>
+
+    @if (SelectedWallpaper is not null)
+    {
+        <div class="wallpaper-lightbox"
+             @onclick="ClosePreview">
+
+            <button class="lightbox-close"
+                    @onclick="ClosePreview"
+                    @onclick:stopPropagation="true"
+                    aria-label="Close preview">
+                ×
+            </button>
+
+            <div class="lightbox-content"
+                 @onclick:stopPropagation="true">
+
+                <img src="@SelectedWallpaper.ImagePath"
+                     alt="@SelectedWallpaper.Title" />
+
+                <div class="lightbox-actions">
+                    <span>@SelectedWallpaper.Title</span>
+
+                    <a href="@SelectedWallpaper.ImagePath"
+                       download="@SelectedWallpaper.FileName">
+                        Download Wallpaper ↓
+                    </a>
+                </div>
+            </div>
+        </div>
+    }
+
+</div>
+
+@code {
+    private WallpaperItem? SelectedWallpaper { get; set; }
+
+    private List<WallpaperItem> WallpaperItems = new()
+    {
+        new("Nature 01", "Nature", "nature-01.jpg",
+            "Images/CityScapes/Chicago/photo1.jpeg"),
+
+        new("Nature 02", "Nature", "nature-02.jpg",
+            "Images/CityScapes/Chicago/photo2.jpeg"),
+
+        new("Nature 03", "Nature", "nature-03.jpg",
+            "Images/CityScapes/Chicago/photo3.jpeg"),
+
+        @* new("Landscape 01", "Landscape", "landscape-01.jpg",
+            "Images/CityScapes/Chicago/photo4.jpeg"), *@
+
+        new("City 01", "City", "city-01.jpg",
+            "Images/CityScapes/NYC/photo1.jpeg"),
+
+        new("Travel 01", "Travel", "travel-01.jpg",
+            "Images/CityScapes/NYC/photo2.jpeg"),
+              new("Travel 01", "Travel", "travel-01.jpg",
+            "Images/CityScapes/NYC/photo3.jpeg")
+    };
+
+    private void OpenPreview(WallpaperItem wallpaper)
+        => SelectedWallpaper = wallpaper;
+
+    private void ClosePreview()
+        => SelectedWallpaper = null;
+
+    private record WallpaperItem(
+        string Title,
+        string Category,
+        string FileName,
+        string ImagePath);
+}
