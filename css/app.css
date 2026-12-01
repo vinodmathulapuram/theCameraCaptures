@@ -3,17 +3,17 @@
 :root {
 
  /* Dark photography theme */
-    --paper: #263746;
-    --paper-deep: #1C2935;
+        --paper: #F3F1EC;
+    --paper-deep: #E9E6DF;
 
     /* Supporting colors */
-    --ink: #F5F3EE;
-    --muted: #D9DEE0;
-    --accent: #C49A72;
+    --ink: #202421;
+    --muted: #62645F;
+    --accent: #A77B55;
 
     /* Additional page colors */
-    --color-about: #403044;
-    --color-contact: #26332D;
+    --color-about: #F7F0E8;
+    --color-contact: #EEF3EF;
 
   /* --ink: #1c1c19;
   --paper: #f4f2ed;
@@ -281,8 +281,16 @@ h2 { font-size: clamp(38px, 5vw, 65px); line-height: 1; letter-spacing: -.065em;
     max-width: 1250px;
     margin: 0 auto;
     padding: 40px 24px;
+     background-color: #F3F1EC;
+    color: #202421;
 }
-
+.portfolio-page h1,
+.portfolio-page h2,
+.portfolio-page h3,
+.portfolio-page p,
+.portfolio-page span {
+    color: #202421;
+}
 .portfolio-heading {
     text-align: center;
     margin-bottom: 45px;
@@ -1285,17 +1293,16 @@ h1, h2, h3, h4, p {
 
 /* PORTFOLIO */
 .portfolio-page {
-    background-color: var(--color-portfolio);
-    color: var(--color-light-text);
-    min-height: 100vh;
+    background-color: #F3F1EC;
+    color: #202421;
 }
 
 .portfolio-page h1,
 .portfolio-page h2,
 .portfolio-page h3,
 .portfolio-page p,
-.portfolio-page label {
-    color: var(--color-light-text);
+.portfolio-page span {
+    color: #202421;
 }
 
 .portfolio-page em {
@@ -1350,4 +1357,328 @@ h1, h2, h3, h4, p {
 .inner-page-header .header-cta {
     color: var(--color-light-text);
     border-color: rgba(255,255,255,0.7);
+}
+.portfolio-page .album-card {
+    background-color: #eadab5;
+}
+
+.portfolio-page .album-info h3 {
+    color: #202421;
+}
+
+.portfolio-page .album-info p {
+    color: #62645F;
+}
+.about-page {
+    background-color: #edd8bf;
+    color: #252321;
+}
+
+.about-page h1,
+.about-page h2,
+.about-page h3,
+.about-page p,
+.about-page span {
+    color: #252321;
+}
+.contact-page {
+    background-color: #edd8bf;
+    color: #252321;
+}
+
+.contact-page h1,
+.contact-page h2,
+.contact-page h3,
+.contact-page p,
+.contact-page label {
+    color: #252321;
+}
+
+.contact-page input,
+.contact-page textarea {
+    background-color: #FFFFFF;
+    color: #252321;
+    border: 1px solid #CDD5CE;
+}
+
+.contact-page input::placeholder,
+.contact-page textarea::placeholder {
+    color: #777E78;
+}
+/* Navbar: black typography across all pages */
+.site-header .brand-name,
+.site-header .main-nav a,
+.site-header .main-nav a.active,
+.site-header .header-cta,
+.site-header .header-cta span {
+    color: #202020 !important;
+}
+
+/* Hover effect */
+.site-header .main-nav a:hover,
+.site-header .header-cta:hover {
+    color: #A77B55 !important;
+}
+
+/* Keep logo name black */
+.site-header .brand-name {
+    font-weight: 700;
+}
+
+/* Keep navigation readable */
+.site-header .main-nav a {
+    text-decoration: none;
+}
+
+
+/* WALLPAPERS PAGE */
+
+.wallpapers-page {
+    background: #F3F1EC;
+    color: #202421;
+    min-height: 100vh;
+    padding: 65px 5% 90px;
+}
+
+.wallpapers-heading {
+    max-width: 750px;
+    margin: 0 auto 55px;
+    text-align: center;
+}
+
+.wallpapers-heading .eyebrow {
+    color: #A77B55;
+    font-size: 11px;
+    letter-spacing: 3px;
+    font-weight: 600;
+}
+
+.wallpapers-heading h1 {
+    font-size: clamp(42px, 6vw, 68px);
+    margin: 15px 0;
+    color: #202421;
+    font-weight: 500;
+}
+
+.wallpapers-heading > p:last-child {
+    color: #62645F;
+    font-size: 16px;
+    line-height: 1.8;
+}
+
+/* Responsive masonry gallery */
+
+.wallpapers-gallery {
+    max-width: 1500px;
+    margin: 0 auto;
+    columns: 3 280px;
+    column-gap: 22px;
+}
+
+.wallpaper-card {
+    break-inside: avoid;
+    margin-bottom: 22px;
+}
+
+.wallpaper-image-button {
+    display: block;
+    width: 100%;
+    padding: 0;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    overflow: hidden;
+}
+
+.wallpaper-image-button img {
+    display: block;
+    width: 100%;
+    height: auto;
+    transition: transform 0.5s ease;
+}
+
+.wallpaper-image-button:hover img {
+    transform: scale(1.035);
+}
+
+.wallpaper-card-info {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 2px;
+    color: #202421;
+    font-size: 13px;
+}
+
+.wallpaper-card-info span {
+    color: #62645F;
+}
+
+.wallpaper-download {
+    color: #202421;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.wallpaper-download:hover {
+    color: #A77B55;
+}
+
+/* Full-screen wallpaper preview */
+
+.wallpaper-lightbox {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background: rgba(15, 17, 16, 0.94);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 30px;
+}
+
+.lightbox-content {
+    max-width: 1100px;
+    max-height: 90vh;
+    text-align: center;
+}
+
+.lightbox-content img {
+    max-width: 100%;
+    max-height: 78vh;
+    object-fit: contain;
+}
+
+.lightbox-actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    color: white;
+    padding-top: 15px;
+}
+
+.lightbox-actions a {
+    color: white;
+    background: #A77B55;
+    padding: 11px 20px;
+    text-decoration: none;
+    border-radius: 3px;
+}
+
+.lightbox-close {
+    position: absolute;
+    top: 20px;
+    right: 30px;
+    background: none;
+    border: none;
+    color: white;
+    font-size: 38px;
+    cursor: pointer;
+}
+
+@media (max-width: 600px) {
+    .wallpapers-page {
+        padding: 45px 18px 60px;
+    }
+
+    .wallpapers-gallery {
+        columns: 2 140px;
+        column-gap: 12px;
+    }
+
+    .wallpaper-card {
+        margin-bottom: 14px;
+    }
+
+    .lightbox-actions {
+        flex-direction: column;
+    }
+}
+
+
+
+/* Wallpapers - natural masonry gallery */
+
+.wallpapers-gallery {
+    max-width: 1500px;
+    margin: 0 auto;
+    columns: 3;
+    column-gap: 24px;
+}
+
+.wallpaper-card {
+    display: inline-block;
+    width: 100%;
+    margin: 0 0 24px;
+    break-inside: avoid;
+    overflow: hidden;
+}
+
+/* Image styling */
+
+.wallpaper-image-button {
+    display: block;
+    width: 100%;
+    padding: 0;
+    border: none;
+    background: transparent;
+    border-radius: 12px;
+    overflow: hidden;
+    cursor: pointer;
+}
+
+.wallpaper-image-button img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 12px;
+    object-fit: contain;
+    transition: transform 0.45s ease;
+}
+
+.wallpaper-image-button:hover img {
+    transform: scale(1.025);
+}
+
+/* Image information */
+
+.wallpaper-card-info {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 3px 4px;
+    color: #202421;
+    font-size: 13px;
+}
+
+/* Tablet */
+
+@media (max-width: 900px) {
+    .wallpapers-gallery {
+        columns: 2;
+        column-gap: 18px;
+    }
+
+    .wallpaper-card {
+        margin-bottom: 18px;
+    }
+}
+
+/* Mobile */
+
+@media (max-width: 550px) {
+    .wallpapers-gallery {
+        columns: 2;
+        column-gap: 12px;
+    }
+
+    .wallpaper-card {
+        margin-bottom: 14px;
+    }
+
+    .wallpaper-image-button,
+    .wallpaper-image-button img {
+        border-radius: 9px;
+    }
 }
