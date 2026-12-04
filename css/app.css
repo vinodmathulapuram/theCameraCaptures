@@ -3,13 +3,13 @@
 :root {
 
  /* Dark photography theme */
-        --paper: #F3F1EC;
+        --paper: #fef6e2;
     --paper-deep: #E9E6DF;
 
     /* Supporting colors */
     --ink: #202421;
     --muted: #62645F;
-    --accent: #A77B55;
+    --accent: #020202;
 
     /* Additional page colors */
     --color-about: #F7F0E8;
@@ -71,7 +71,7 @@ img { display: block; max-width: 100%; }
 .site-header { height: 88px; padding: 0 5.5vw; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--line); position: relative; z-index: 5; background: var(--paper); }
 .brand { display: flex; gap: 11px; align-items: center; }
 .brand-mark { width: 76px; height: 76px; object-fit: contain; mix-blend-mode: multiply; }
-.footer-brand span { color: #8ab73c; }
+.footer-brand span { color: #a3c26d; }
 .brand-name { font-size: 12px; line-height: 1.35; letter-spacing: 1.6px; font-weight: 900; }
 .main-nav { display: flex; gap: clamp(20px, 3.2vw, 48px); align-items: center; }
 .main-nav a, .header-cta { font-size: 12px; font-weight: 600; }
@@ -1370,7 +1370,7 @@ h1, h2, h3, h4, p {
     color: #62645F;
 }
 .about-page {
-    background-color: #edd8bf;
+    background-color: #eadab5;
     color: #252321;
 }
 
